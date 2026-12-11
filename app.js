@@ -682,9 +682,7 @@ Lê cada exemplo em voz alta três vezes: devagar, a ritmo normal e sem olhar pa
     if(member) { try { localStorage.setItem(KEY+"-profile",JSON.stringify(member)); } catch {} }
     return member;
   }
-  function loadGuestMember() { try { const g=JSON.parse(localStorage.getItem("luciane-guest-pass-v1")||"null"); if(g && g.expiresAt>Date.now()) return {name:"Yussana Gilberto",email:"Convidada temporária",guest:true,expiresAt:g.expiresAt}; if(g) localStorage.removeItem("luciane-guest-pass-v1"); } catch {} return null; }
   async function loadMember() {
-    const guest=loadGuestMember(); if(guest)return guest;
     const t=readTokens(); if(!t||t.role!=="member")return null;
     try {
       const data=await wix("/members/v1/members/my?fieldSet=FULL",undefined,"GET");
@@ -732,19 +730,6 @@ Lê cada exemplo em voz alta três vezes: devagar, a ritmo normal e sem olhar pa
     $("authToggle").textContent=next==="login"?"Ainda não tens conta? Criar conta":"Já tens conta? Entrar";
   }
   $("authToggle").addEventListener("click",event=>{event.preventDefault();event.stopPropagation();setMode(mode==="login"?"register":"login");showMessage("authMessage","");});
-  const GUEST_PASS_CODE = "YUSSA-7D-4829";
-  $("guestAccessForm").addEventListener("submit",event=>{
-    event.preventDefault();
-    const entered=$("guestAccessCode").value.trim().toUpperCase();
-    if(entered!==GUEST_PASS_CODE){showMessage("guestAccessMessage","Código inválido. Confirma os caracteres e tenta novamente.",true);return;}
-    const expiresAt=new Date("2026-11-27T22:00:00+01:00").getTime();
-    if(Date.now()>=expiresAt){showMessage("guestAccessMessage","Este código já expirou.",true);return;}
-    localStorage.setItem("luciane-guest-pass-v1",JSON.stringify({expiresAt,createdAt:Date.now()}));
-    currentMember={name:"Yussana Gilberto",email:"Convidada temporária",guest:true,expiresAt};
-    updateAccount();
-    showMessage("guestAccessMessage","Acesso temporário activado. Bem-vinda, Yussana! Válido durante 7 dias.",false);
-    window.location.hash="#sala";
-  });
   setMode("login");
   $("authForm").addEventListener("submit",async e=>{
     e.preventDefault(); const button=$("authSubmit"); button.disabled=true; button.textContent="A verificar…"; showMessage("authMessage","A verificar os dados e a ligação segura…");
@@ -774,7 +759,6 @@ Lê cada exemplo em voz alta três vezes: devagar, a ritmo normal e sem olhar pa
     }catch(err){showMessage("authMessage",err.message,true);}finally{$("verifySubmit").disabled=false;}
   });
   $("logoutButton").addEventListener("click",async()=>{
-    if(currentMember?.guest){localStorage.removeItem("luciane-guest-pass-v1");currentMember=null;updateAccount();window.location.hash="#conta";showMessage("authMessage","Acesso temporário terminado.");return;}
     $("logoutButton").disabled=true;
     try {
       const result=await wix("/_api/redirects-api/v1/redirect-session",{logout:{clientId:CLIENT_ID},callbacks:{postFlowUrl:window.location.origin+window.location.pathname+"#conta"}});
