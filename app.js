@@ -660,7 +660,7 @@ Lê cada exemplo em voz alta três vezes: devagar, a ritmo normal e sem olhar pa
     history.replaceState(null,"",window.location.pathname+window.location.search+"#conta");
     if (oauthError) throw new Error("A Wix recusou a confirmação da sessão: "+oauthError);
     if (!saved?.verifier || !saved?.state || returnedState !== saved.state) throw new Error("A resposta de autenticação não corresponde ao pedido iniciado. Volta a entrar.");
-    const r = await timedFetch(API+"/oauth2/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:CLIENT_ID,grantType:"authorization_code",code,codeVerifier:saved.verifier})},15000);
+    const r = await timedFetch(API+"/oauth2/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:CLIENT_ID,grantType:"authorization_code",redirectUri:window.location.origin+window.location.pathname,code,codeVerifier:saved.verifier})},15000);
     const d = await timedJson(r,12000);
     if (!r.ok || !d.access_token) throw new Error(d.error_description||d.message||"Não foi possível concluir a sessão do aluno.");
     writeTokens({accessToken:d.access_token,refreshToken:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000,role:"member"});
