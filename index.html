@@ -28,18 +28,6 @@
       <div id="pendingPanel" hidden><p class="notice">A tua conta foi criada e aguarda aprovação do administrador. Receberás acesso quando a aprovação estiver concluída.</p></div>
       <p class="form-message" id="authMessage" aria-live="polite"></p>
       <button class="text-button" id="authToggle" type="button">Ainda não tens conta? Criar conta</button>
-      <div class="guest-access">
-        <div class="guest-access-rule"></div>
-        <span class="eyebrow">ACESSO TEMPORÁRIO</span>
-        <h4>Entrar como convidada</h4>
-        <p>Recebeste um código privado? Introduz aqui para acederes à sala de aprendizagem durante 7 dias.</p>
-        <form id="guestAccessForm">
-          <label for="guestAccessCode">Código de acesso</label>
-          <input id="guestAccessCode" type="text" autocomplete="one-time-code" maxlength="20" placeholder="Introduz o teu código" required>
-          <button class="btn primary form-submit" type="submit" id="guestAccessSubmit">Validar acesso</button>
-        </form>
-        <p class="form-message" id="guestAccessMessage" aria-live="polite"></p>
-      </div>
     </div>
     <div class="account-card profile-card" id="memberPanel" hidden>
       <span class="eyebrow">PERFIL DO ALUNO</span><h3 id="memberWelcome">Olá!</h3><p id="memberProfileEmail"></p><p>A tua aprendizagem continua disponível nesta plataforma. O progresso das lições já realizadas permanece guardado neste dispositivo.</p><button class="btn ghost" id="logoutButton" type="button">Terminar sessão</button>
